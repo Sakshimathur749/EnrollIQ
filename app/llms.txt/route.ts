@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse } from 'next/server';
 
 export async function GET() {
   const content = `# EnrollIQ
@@ -40,7 +40,6 @@ Assign leads to counsellors, monitor activities, manage follow-ups, and streamli
 - [Services](https://www.enrolliq.ai/services): Explore core education CRM and admission services.
 - [About Us](https://www.enrolliq.ai/about): Learn more about EnrollIQ's mission and platform.
 - [Contact Us](https://www.enrolliq.ai/contact): Get in touch with the EnrollIQ team.
-- [Login](https://www.enrolliq.ai/login): Access the platform portal.
 - [Sitemap](https://www.enrolliq.ai/sitemap.xml): XML sitemap for search engine indexing.
 
 ## Target Audience
@@ -60,7 +59,7 @@ EnrollIQ aims to simplify education lead management, improve student engagement,
 
   return new NextResponse(content, {
     headers: {
-      "Content-Type": "text/plain; charset=utf-8",
+      'Content-Type': 'text/plain; charset=utf-8',
     },
   });
 }

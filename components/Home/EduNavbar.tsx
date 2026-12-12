@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import React, { useState, useEffect, useRef } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import React, { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   ChevronDown,
   Box,
@@ -16,7 +16,7 @@ import {
   Lightbulb,
   Sparkles,
   ArrowRight,
-} from "lucide-react";
+} from 'lucide-react';
 
 interface EduNavbarProps {
   onOpenDemo?: () => void;
@@ -38,28 +38,22 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 15);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   // Close dropdowns on outside click
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (
-        productDropdownRef.current &&
-        !productDropdownRef.current.contains(event.target as Node)
-      ) {
+      if (productDropdownRef.current && !productDropdownRef.current.contains(event.target as Node)) {
         setProductDropdownOpen(false);
       }
-      if (
-        resourcesDropdownRef.current &&
-        !resourcesDropdownRef.current.contains(event.target as Node)
-      ) {
+      if (resourcesDropdownRef.current && !resourcesDropdownRef.current.contains(event.target as Node)) {
         setResourcesDropdownOpen(false);
       }
     }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   const handleProductEnter = () => {
@@ -67,10 +61,7 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
     setProductDropdownOpen(true);
   };
   const handleProductLeave = () => {
-    productTimeoutRef.current = setTimeout(
-      () => setProductDropdownOpen(false),
-      180,
-    );
+    productTimeoutRef.current = setTimeout(() => setProductDropdownOpen(false), 180);
   };
 
   const handleResourcesEnter = () => {
@@ -78,65 +69,62 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
     setResourcesDropdownOpen(true);
   };
   const handleResourcesLeave = () => {
-    resourcesTimeoutRef.current = setTimeout(
-      () => setResourcesDropdownOpen(false),
-      180,
-    );
+    resourcesTimeoutRef.current = setTimeout(() => setResourcesDropdownOpen(false), 180);
   };
 
-  const isFeaturesActive = pathname === "/features";
-  const isAboutActive = pathname === "/solutions";
+  const isFeaturesActive = pathname === '/features';
+  const isAboutActive = pathname === '/solutions';
 
   const productItems = [
     {
-      title: "CRM Suite",
-      subtitle: "Manage leads, deals & admissions",
-      href: "/features",
+      title: 'CRM Suite',
+      subtitle: 'Manage leads, deals & admissions',
+      href: '/features',
       icon: Box,
     },
     {
-      title: "Student Portal",
-      subtitle: "Everything for student engagement",
-      href: "/counselors",
+      title: 'Student Portal',
+      subtitle: 'Everything for student engagement',
+      href: '/counselors',
       icon: UserCheck,
     },
     {
-      title: "Analytics & Attribution",
-      subtitle: "Real-time campaign insights",
-      href: "/attribution",
+      title: 'Analytics & Attribution',
+      subtitle: 'Real-time campaign insights',
+      href: '/attribution',
       icon: BarChart2,
     },
     {
-      title: "Integrations",
-      subtitle: "100+ native connectors",
-      href: "/integrations",
+      title: 'Integrations',
+      subtitle: '100+ native connectors',
+      href: '/integrations',
       icon: Settings,
     },
   ];
 
   const resourceItems = [
     {
-      title: "Case Studies",
-      subtitle: "How 500+ institutes scale",
-      href: "/solutions",
+      title: 'Case Studies',
+      subtitle: 'How 500+ institutes scale',
+      href: '/solutions',
       icon: Sparkles,
     },
     {
-      title: "Playbooks & Guides",
-      subtitle: "Best practices for admissions",
-      href: "/admission-process",
+      title: 'Playbooks & Guides',
+      subtitle: 'Best practices for admissions',
+      href: '/admission-process',
       icon: BookOpen,
     },
     {
-      title: "API & Documentation",
-      subtitle: "Developer guides and webhooks",
-      href: "/integrations",
+      title: 'API & Documentation',
+      subtitle: 'Developer guides and webhooks',
+      href: '/integrations',
       icon: FileText,
     },
     {
-      title: "Growth Insights",
-      subtitle: "Latest EdTech CRM trends",
-      href: "/solutions",
+      title: 'Growth Insights',
+      subtitle: 'Latest EdTech CRM trends',
+      href: '/solutions',
       icon: Lightbulb,
     },
   ];
@@ -144,25 +132,15 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-200 ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-md shadow-xs border-b border-slate-100 py-3.5"
-          : "bg-transparent py-4"
+        scrolled ? 'bg-white/95 backdrop-blur-md shadow-xs border-b border-slate-100 py-3.5' : 'bg-transparent py-4'
       }`}
       id="main-navbar"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* 1. Left Logo: EnrollIQ (with 3-tiered pill icon) */}
-          <Link
-            href="/"
-            className="flex items-center gap-3 group shrink-0  w-34"
-            id="nav-brand-logo"
-          >
-            <img
-              src="/assets/EnrolliqLogo.webp"
-              className="object-cover"
-              alt=""
-            />
+          <Link href="/" className="flex items-center gap-3 group shrink-0  w-34" id="nav-brand-logo">
+            <img src="/assets/EnrolliqLogo.webp" className="object-cover" alt="" />
           </Link>
 
           {/* 2. Center Navigation Links: Home, About, Product ▾, Contact */}
@@ -172,9 +150,7 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
               <Link
                 href="/"
                 className={`text-[14px] lg:text-[15px] font-medium transition-colors ${
-                  pathname === "/"
-                    ? "text-[#4F46E5] font-semibold"
-                    : "text-slate-700 hover:text-[#4F46E5]"
+                  pathname === '/' ? 'text-[#4F46E5] font-semibold' : 'text-slate-700 hover:text-[#4F46E5]'
                 }`}
                 id="nav-home-link"
               >
@@ -187,9 +163,9 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
               <Link
                 href="/solutions"
                 className={`text-[14px] lg:text-[15px] font-medium transition-colors ${
-                  pathname === "/solutions" || pathname === "/about"
-                    ? "text-[#4F46E5] font-semibold"
-                    : "text-slate-700 hover:text-[#4F46E5]"
+                  pathname === '/solutions' || pathname === '/about'
+                    ? 'text-[#4F46E5] font-semibold'
+                    : 'text-slate-700 hover:text-[#4F46E5]'
                 }`}
                 id="nav-about-link"
               >
@@ -208,16 +184,16 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
                 type="button"
                 onClick={() => setProductDropdownOpen(!productDropdownOpen)}
                 className={`text-[14px] lg:text-[15px] font-medium transition-colors flex items-center gap-1 cursor-pointer ${
-                  productDropdownOpen || pathname === "/features"
-                    ? "text-[#4F46E5] font-semibold"
-                    : "text-slate-700 hover:text-[#4F46E5]"
+                  productDropdownOpen || pathname === '/features'
+                    ? 'text-[#4F46E5] font-semibold'
+                    : 'text-slate-700 hover:text-[#4F46E5]'
                 }`}
                 aria-expanded={productDropdownOpen}
                 id="product-menu-button"
               >
                 <span>Product</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${productDropdownOpen ? "rotate-180 text-[#4F46E5]" : "text-slate-500"}`}
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${productDropdownOpen ? 'rotate-180 text-[#4F46E5]' : 'text-slate-500'}`}
                 />
               </button>
 
@@ -246,9 +222,7 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
                             <div className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#4F46E5] transition-colors leading-tight">
                               {item.title}
                             </div>
-                            <div className="text-[11px] text-slate-500 mt-0.5 leading-snug">
-                              {item.subtitle}
-                            </div>
+                            <div className="text-[11px] text-slate-500 mt-0.5 leading-snug">{item.subtitle}</div>
                           </div>
                         </Link>
                       );
@@ -263,9 +237,7 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
               <Link
                 href="/contact"
                 className={`text-[14px] lg:text-[15px] font-medium transition-colors ${
-                  pathname === "/contact"
-                    ? "text-[#4F46E5] font-semibold"
-                    : "text-slate-700 hover:text-[#4F46E5]"
+                  pathname === '/contact' ? 'text-[#4F46E5] font-semibold' : 'text-slate-700 hover:text-[#4F46E5]'
                 }`}
                 id="nav-contact-link"
               >
@@ -277,7 +249,7 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
           {/* 3. Right Action: Login Button */}
           <div className="hidden sm:flex items-center gap-3">
             <Link
-              href="/login"
+              href="https://crm.mediagarh.com/CRM/login"
               className="px-6 py-2 rounded-xl text-sm font-semibold text-white bg-[#4F46E5] hover:bg-[#4338CA] shadow-sm shadow-indigo-500/25 hover:shadow-md hover:shadow-indigo-500/35 transition-all flex items-center gap-2"
               id="nav-login-btn"
             >
@@ -288,7 +260,7 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
           {/* Mobile Menu Button */}
           <div className="flex items-center gap-2 md:hidden">
             <Link
-              href="/login"
+              href="https://crm.mediagarh.com/CRM/login"
               className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[#4F46E5] rounded-lg"
               id="mobile-nav-login-btn"
             >
@@ -302,11 +274,7 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
               aria-label="Toggle mobile navigation menu"
               id="mobile-menu-toggle"
             >
-              {mobileMenuOpen ? (
-                <X className="w-6 h-6" />
-              ) : (
-                <Menu className="w-6 h-6 text-slate-800" />
-              )}
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6 text-slate-800" />}
             </button>
           </div>
         </div>
@@ -319,9 +287,7 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
                 className={`px-3 py-2 rounded-xl text-sm font-semibold ${
-                  pathname === "/"
-                    ? "bg-indigo-50 text-[#4F46E5]"
-                    : "text-slate-700 hover:bg-slate-50"
+                  pathname === '/' ? 'bg-indigo-50 text-[#4F46E5]' : 'text-slate-700 hover:bg-slate-50'
                 }`}
               >
                 Home
@@ -331,9 +297,9 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
                 href="/solutions"
                 onClick={() => setMobileMenuOpen(false)}
                 className={`px-3 py-2 rounded-xl text-sm font-semibold ${
-                  pathname === "/solutions" || pathname === "/about"
-                    ? "bg-indigo-50 text-[#4F46E5]"
-                    : "text-slate-700 hover:bg-slate-50"
+                  pathname === '/solutions' || pathname === '/about'
+                    ? 'bg-indigo-50 text-[#4F46E5]'
+                    : 'text-slate-700 hover:bg-slate-50'
                 }`}
               >
                 About
@@ -357,12 +323,8 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
                       <Icon className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-slate-900">
-                        {item.title}
-                      </div>
-                      <div className="text-[11px] text-slate-500">
-                        {item.subtitle}
-                      </div>
+                      <div className="text-xs font-bold text-slate-900">{item.title}</div>
+                      <div className="text-[11px] text-slate-500">{item.subtitle}</div>
                     </div>
                   </Link>
                 );
@@ -372,9 +334,7 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
                 className={`px-3 py-2 rounded-xl text-sm font-semibold ${
-                  pathname === "/contact"
-                    ? "bg-indigo-50 text-[#4F46E5]"
-                    : "text-slate-700 hover:bg-slate-50"
+                  pathname === '/contact' ? 'bg-indigo-50 text-[#4F46E5]' : 'text-slate-700 hover:bg-slate-50'
                 }`}
               >
                 Contact
@@ -383,7 +343,7 @@ export function EduNavbar({ onOpenDemo }: EduNavbarProps) {
 
             <div className="pt-2 border-t border-slate-100">
               <Link
-                href="/login"
+                href="https://crm.mediagarh.com/CRM/login"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full py-3 rounded-xl text-center font-bold text-white bg-[#4F46E5] hover:bg-[#4338CA] shadow-md shadow-indigo-500/20 flex items-center justify-center gap-2"
                 id="mobile-drawer-login-btn"
